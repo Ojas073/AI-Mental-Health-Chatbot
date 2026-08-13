@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% set active_page = "dashboard" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block header_title %}
+<h1>Dashboard</h1>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-welcome">
+  <h2 id="dashWelcome">Welcome back! 👋</h2>
+  <p>Here's your mental health overview.</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon purple"><i data-lucide="messages-square"></i></div>
+    <div>
+      <div class="stat-value" id="statConversations">12</div>
+      <div class="stat-label">Conversations</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon blue"><i data-lucide="calendar"></i></div>
+    <div>
+      <div class="stat-value" id="statDays">8</div>
+      <div class="stat-label">Days Active</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green"><i data-lucide="smile"></i></div>
+    <div>
+      <div class="stat-value" id="statMoods">4</div>
+      <div class="stat-label">Mood Entries</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon orange"><i data-lucide="bookmark"></i></div>
+    <div>
+      <div class="stat-value" id="statResources">5</div>
+      <div class="stat-label">Resources Saved</div>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <div class="card">
+    <h3 class="card-title">Mood Tracker <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">This week</span></h3>
+    <div class="chart-container">
+      <canvas id="moodChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Recent Activity</h3>
+    <ul class="activity-list" id="activityList">
+      <li>
+        <span class="activity-dot"></span>
+        <div>
+          <strong>Chat about stress</strong>
+          <div class="activity-time">Today, 10:30 AM</div>
+        </div>
+      </li>
+      <li>
+        <span class="activity-dot"></span>
+        <div>
+          <strong>Mood recorded: Good</strong>
+          <div class="activity-time">Yesterday, 8:15 PM</div>
+        </div>
+      </li>
+      <li>
+        <span class="activity-dot"></span>
+        <div>
+          <strong>Saved: Breathing Exercise</strong>
+          <div class="activity-time">2 days ago</div>
+        </div>
+      </li>
+    </ul>
+    <button type="button" class="btn-link" onclick="window.location.href='{{ url_for('chat') }}'">View All Activity →</button>
+  </div>
+
+  <div class="card streak-card">
+    <div class="streak-flame">🔥</div>
+    <div class="streak-days" id="streakDays">8 Days</div>
+    <div class="streak-label">Daily Streak</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="streakProgress" style="width: 80%;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-bottom">
+  <div class="card">
+    <h3 class="card-title">Recommended for You</h3>
+    <div class="recommend-list">
+      <button type="button" class="recommend-card" data-resource="breathing" data-prompt="I'd like to try a breathing exercise to feel calmer.">
+        <span class="recommend-icon icon-purple"><i data-lucide="wind"></i></span>
+        <h4>Breathing Exercise</h4>
+        <span class="recommend-meta">5 min · Calm</span>
+      </button>
+      <button type="button" class="recommend-card" data-resource="meditation" data-prompt="Can you guide me through a short meditation?">
+        <span class="recommend-icon icon-green"><i data-lucide="flower-2"></i></span>
+        <h4>Meditation Guide</h4>
+        <span class="recommend-meta">10 min · Focus</span>
+      </button>
+      <button type="button" class="recommend-card" data-resource="stress" data-prompt="I need some stress relief tips right now.">
+        <span class="recommend-icon icon-orange"><i data-lucide="heart-pulse"></i></span>
+        <h4>Stress Relief Tips</h4>
+        <span class="recommend-meta">7 min · Relief</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="card quote-card-large">
+    <span class="heart">💜</span>
+    <p>You are stronger than you think and more resilient than you know.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set active_page = "chat" %}
+
+{% block title %}Chat{% endblock %}
+
+{% block content %}
+<div class="disclaimer-banner">
+  <strong>Disclaimer:</strong> MindCare provides emotional support and wellness guidance. It is not a substitute for professional medical advice, diagnosis, or treatment.
+</div>
+
+<div class="chat-page">
+  <aside class="chat-welcome-panel">
+    <div class="chat-bg-card">
+      <p class="chat-greeting" id="chatGreeting">Hi! 👋 I'm here to listen and support you. How are you feeling today?</p>
+      <div class="mood-cards">
+        <button type="button" class="mood-card" data-mood="anxious">
+          <span class="mood-icon anxious"><i data-lucide="cloud-lightning"></i></span>
+          I'm feeling anxious
+        </button>
+        <button type="button" class="mood-card" data-mood="sad">
+          <span class="mood-icon sad"><i data-lucide="cloud-rain"></i></span>
+          I'm feeling sad
+        </button>
+        <button type="button" class="mood-card" data-mood="stressed">
+          <span class="mood-icon stressed"><i data-lucide="zap"></i></span>
+          I'm feeling stressed
+        </button>
+      </div>
+    </div>
+    <div class="daily-thought">
+      <span class="quote-mark">"</span>
+      <p id="dailyQuote">Small steps every day lead to big changes over time.</p>
+    </div>
+  </aside>
+
+  <section class="chat-window">
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">
+        <div class="message-avatar">🤖</div>
+        <div>
+          <div class="message-bubble">
+            Welcome to MindCare — a safe space to share your thoughts and feelings. I'm your AI therapist companion. How can I support you today?
+          </div>
+          <div class="message-meta"><span id="botTime"></span></div>
+        </div>
+      </div>
+    </div>
+    <form class="chat-input-area" id="chatForm">
+      <textarea class="chat-input" id="chatInput" placeholder="Type your message..." rows="1" autocomplete="off"></textarea>
+      <button type="submit" class="btn-send" id="sendBtn" aria-label="Send message">
+        <i data-lucide="send"></i>
+      </button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
